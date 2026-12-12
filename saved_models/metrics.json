@@ -1,0 +1,43 @@
+{
+  "metrics": {
+    "Accuracy": 0.9737,
+    "Precision": 1.0,
+    "Recall": 0.9286,
+    "F1 Score": 0.963,
+    "ROC AUC": 0.9944
+  },
+  "feature_importance": {
+    "worst_area": 0.01405,
+    "worst_concave_points": 0.00999,
+    "worst_perimeter": 0.0081,
+    "worst_radius": 0.00737,
+    "area_error": 0.00274,
+    "mean_concave_points": 0.00162,
+    "worst_texture": 0.00149,
+    "worst_concavity": 0.00142,
+    "mean_area": 0.00126,
+    "mean_texture": 0.00112,
+    "worst_smoothness": 0.00076,
+    "mean_concavity": 0.00036,
+    "smoothness_error": 7e-05,
+    "mean_symmetry": 3e-05,
+    "concavity_error": 3e-05,
+    "compactness_error": -0.0,
+    "symmetry_error": 0.0,
+    "worst_fractal_dimension": 0.0,
+    "worst_symmetry": -7e-05,
+    "perimeter_error": -0.0001,
+    "concave_points_error": -0.0001,
+    "fractal_dimension_error": -0.0001,
+    "mean_fractal_dimension": -0.00017,
+    "texture_error": -0.00017,
+    "worst_compactness": -0.00026,
+    "mean_smoothness": -0.00036,
+    "mean_compactness": -0.00053,
+    "radius_error": -0.00053,
+    "mean_radius": -0.00089,
+    "mean_perimeter": -0.00099
+  },
+  "train_size": 455,
+  "test_size": 114
+}
