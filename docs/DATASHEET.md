@@ -49,7 +49,7 @@ Following Gebru et al. (2021), *Datasheets for Datasets*. Facts are from the pub
 See the original source and citation. Collection protocol, consent and sampling are as documented by the dataset authors.
 
 ## Preprocessing in this repository
-- Target mapped to 0/1 (`{'M': 1, 'B': 0}`); rows with missing target dropped.
+- Target mapped to 0/1 (`{'M': 1, 'B': 0}`); rows with missing target and exact duplicate records dropped (so duplicates cannot straddle train/test or CV folds).
 - Imputation, scaling and encoding happen inside the model pipeline (see `src/features.py`); the raw CSV in `dataset/` is unchanged.
 
 ## Uses and known limitations
