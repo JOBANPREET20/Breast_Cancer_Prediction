@@ -1,0 +1,8 @@
+model,comparison,t_statistic,p_value
+dummy,stacking vs dummy,221.39023728597357,3.2433297746388956e-26
+logistic_regression,stacking vs logistic_regression,0.6565573451047725,0.5221119337648246
+svm,stacking vs svm,0.8402121803667261,0.4149086873859218
+random_forest,stacking vs random_forest,1.60543240091287,0.13071210123227034
+xgboost,stacking vs xgboost,1.3572417850765952,0.1961829752551386
+lightgbm,stacking vs lightgbm,1.0317520518723189,0.3196837262079933
+catboost,stacking vs catboost,1.541637031483763,0.14545742616363014

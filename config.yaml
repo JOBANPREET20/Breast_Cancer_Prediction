@@ -1,0 +1,372 @@
+# Experiment configuration for Breast Cancer Prediction.
+# Edit and re-run `make train` to reproduce or extend the study.
+title: Breast Cancer Prediction
+repo: Breast_Cancer_Prediction
+icon: 🎗️
+tagline: Classify a breast tumor as benign or malignant from digitized fine needle aspirate (FNA) measurements.
+theme:
+  primary: '#e84393'
+  secondary: '#fd79a8'
+  menu_icon: heart-pulse
+task: classification
+seed: 42
+data:
+  path: dataset/breast_cancer.csv
+  name: Breast Cancer Wisconsin (Diagnostic), UCI Machine Learning Repository
+  url: https://archive.ics.uci.edu/dataset/17/breast+cancer+wisconsin+diagnostic
+  domain: clinical diagnosis (oncology, cytology)
+  population: patients at University of Wisconsin Hospitals, Madison
+target:
+  name: diagnosis
+  label: diagnosis
+  mapping:
+    M: 1
+    B: 0
+  positive_label: Malignant
+  negative_label: Benign
+imbalanced: false
+models:
+- dummy
+- logistic_regression
+- svm
+- random_forest
+- xgboost
+- lightgbm
+- catboost
+- stacking
+tuning:
+  n_trials: 30
+  cv_folds: 3
+  timeout_per_model: 900
+evaluation:
+  test_size: 0.2
+  cv_folds: 5
+  cv_repeats: 3
+  primary_metric: roc_auc
+  report_metrics:
+  - roc_auc
+  - pr_auc
+  - brier
+  - balanced_accuracy
+  - sensitivity
+  - specificity
+  - f1
+  n_bootstrap: 1000
+  threshold_strategy: youden
+  decision_curve: true
+explain:
+  n_background: 50
+  n_explain: 100
+fast:
+  models:
+  - dummy
+  - logistic_regression
+  - lightgbm
+  n_trials: 2
+  max_rows: 600
+features:
+- name: mean_radius
+  label: Mean Radius
+  group: Mean Values
+  min: 6.0
+  max: 29.0
+  value: 13.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: mean_texture
+  label: Mean Texture
+  group: Mean Values
+  min: 9.0
+  max: 40.0
+  value: 19.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: mean_perimeter
+  label: Mean Perimeter
+  group: Mean Values
+  min: 43.0
+  max: 189.0
+  value: 86.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: mean_area
+  label: Mean Area
+  group: Mean Values
+  min: 140.0
+  max: 2510.0
+  value: 550.0
+  step: 10.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: mean_smoothness
+  label: Mean Smoothness
+  group: Mean Values
+  min: 0.052
+  max: 0.164
+  value: 0.096
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: mean_compactness
+  label: Mean Compactness
+  group: Mean Values
+  min: 0.019
+  max: 0.346
+  value: 0.093
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: mean_concavity
+  label: Mean Concavity
+  group: Mean Values
+  min: 0.0
+  max: 0.427
+  value: 0.062
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: mean_concave_points
+  label: Mean Concave Points
+  group: Mean Values
+  min: 0.0
+  max: 0.202
+  value: 0.034
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: mean_symmetry
+  label: Mean Symmetry
+  group: Mean Values
+  min: 0.1
+  max: 0.31
+  value: 0.18
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: mean_fractal_dimension
+  label: Mean Fractal Dimension
+  group: Mean Values
+  min: 0.049
+  max: 0.098
+  value: 0.062
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: radius_error
+  label: Radius Error
+  group: Standard Error
+  min: 0.11
+  max: 2.88
+  value: 0.32
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: texture_error
+  label: Texture Error
+  group: Standard Error
+  min: 0.3
+  max: 4.9
+  value: 1.1
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: perimeter_error
+  label: Perimeter Error
+  group: Standard Error
+  min: 0.7
+  max: 22.0
+  value: 2.3
+  step: 0.1
+  format: '%.1f'
+  dtype: numeric
+  widget: number
+- name: area_error
+  label: Area Error
+  group: Standard Error
+  min: 6.0
+  max: 543.0
+  value: 25.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: smoothness_error
+  label: Smoothness Error
+  group: Standard Error
+  min: 0.0017
+  max: 0.0312
+  value: 0.0064
+  step: 0.0001
+  format: '%.4f'
+  dtype: numeric
+  widget: number
+- name: compactness_error
+  label: Compactness Error
+  group: Standard Error
+  min: 0.002
+  max: 0.136
+  value: 0.02
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: concavity_error
+  label: Concavity Error
+  group: Standard Error
+  min: 0.0
+  max: 0.396
+  value: 0.026
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: concave_points_error
+  label: Concave Points Error
+  group: Standard Error
+  min: 0.0
+  max: 0.053
+  value: 0.011
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: symmetry_error
+  label: Symmetry Error
+  group: Standard Error
+  min: 0.007
+  max: 0.079
+  value: 0.019
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: fractal_dimension_error
+  label: Fractal Dimension Error
+  group: Standard Error
+  min: 0.0008
+  max: 0.0299
+  value: 0.0032
+  step: 0.0001
+  format: '%.4f'
+  dtype: numeric
+  widget: number
+- name: worst_radius
+  label: Worst Radius
+  group: Worst Values
+  min: 7.0
+  max: 37.0
+  value: 15.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: worst_texture
+  label: Worst Texture
+  group: Worst Values
+  min: 12.0
+  max: 50.0
+  value: 25.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: worst_perimeter
+  label: Worst Perimeter
+  group: Worst Values
+  min: 50.0
+  max: 252.0
+  value: 98.0
+  step: 1.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: worst_area
+  label: Worst Area
+  group: Worst Values
+  min: 180.0
+  max: 4260.0
+  value: 690.0
+  step: 10.0
+  format: '%.0f'
+  dtype: numeric
+  widget: number
+- name: worst_smoothness
+  label: Worst Smoothness
+  group: Worst Values
+  min: 0.07
+  max: 0.23
+  value: 0.13
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: worst_compactness
+  label: Worst Compactness
+  group: Worst Values
+  min: 0.02
+  max: 1.06
+  value: 0.21
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: worst_concavity
+  label: Worst Concavity
+  group: Worst Values
+  min: 0.0
+  max: 1.26
+  value: 0.23
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: worst_concave_points
+  label: Worst Concave Points
+  group: Worst Values
+  min: 0.0
+  max: 0.291
+  value: 0.1
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+- name: worst_symmetry
+  label: Worst Symmetry
+  group: Worst Values
+  min: 0.15
+  max: 0.67
+  value: 0.28
+  step: 0.01
+  format: '%.2f'
+  dtype: numeric
+  widget: number
+- name: worst_fractal_dimension
+  label: Worst Fractal Dimension
+  group: Worst Values
+  min: 0.055
+  max: 0.208
+  value: 0.08
+  step: 0.001
+  format: '%.3f'
+  dtype: numeric
+  widget: number
+app:
+  positive_text: Tumor is likely MALIGNANT ⚠️
+  negative_text: Tumor is likely BENIGN ✅
+  positive_is_good: false
+  proba_label: Malignancy probability

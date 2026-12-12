@@ -1,0 +1,28 @@
+cff-version: 1.2.0
+message: If you use this software, please cite it as below, and cite the dataset in `references`.
+title: 'Breast Cancer Prediction: a reproducible machine-learning study'
+authors:
+- family-names: Gill
+  given-names: Jobanpreet
+type: software
+license: Apache-2.0
+repository-code: https://github.com/JOBANPREET20/Breast_Cancer_Prediction
+keywords:
+- machine learning
+- explainable AI
+- SHAP
+- XGBoost
+- LightGBM
+- CatBoost
+- Optuna
+- clinical diagnosis (oncology, cytology)
+references:
+- type: conference-paper
+  title: Nuclear feature extraction for breast tumor diagnosis
+  year: 1993
+  authors:
+  - name: Street, W. Nick
+  - name: Wolberg, William H.
+  - name: Mangasarian, Olvi L.
+  doi: 10.1117/12.148698
+  volume: '1905'
